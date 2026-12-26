@@ -42,6 +42,7 @@ func _ready() -> void:
 	column.add_child(Style.wrap_label("Win %d of the %d regular-season matches to reach the state tournament. Then win %d in a row for the title. The state final is always against your rival." % [Tuning.STATE_QUALIFY_WINS, Tuning.REGULAR_MATCHES, Tuning.STATE_ROUNDS.size()], 24, Style.MUTED))
 	Style.spacer(column, true)
 	var back := Style.button("< HOME", Router.go.bind("home"), Vector2(160, 52))
+	back.size_flags_horizontal = Control.SIZE_SHRINK_BEGIN
 	column.add_child(back)
 	Style.focus(back)
 

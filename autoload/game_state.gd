@@ -208,6 +208,12 @@ func next_game() -> Dictionary:
 ## Returns true if there is a match to play at the end of this week.
 func play_week() -> bool:
 	var plan := training_week.duplicate()
+	# Extreme moods don't last: flowstate and enraged fade one step each week.
+	for p in roster:
+		if p.mood == 4:
+			p.mood = 3
+		elif p.mood == 0:
+			p.mood = 1
 	var event := Season.roll_event(roster, rng)
 	if event.has("budget"):
 		budget += event.budget
@@ -242,7 +248,10 @@ func record_match(sim: MatchSim) -> void:
 			p.injury_weeks = rng.randi_range(1, 3)
 			injured.append(p.name)
 	for p in roster:
-		Players.change_mood(p, 1 if won else -1)
+		if won and p.mood < 3:
+			Players.change_mood(p, 1)          # a win lifts spirits up to LOCKED IN
+		elif not won:
+			Players.change_mood(p, -1)
 	var best_id := ""
 	for id in sim.match_points:
 		if best_id == "" or sim.match_points[id] > sim.match_points[best_id]:
@@ -360,19 +369,10 @@ func load_game() -> bool:
 	if typeof(d) != TYPE_DICTIONARY or int(d.get("version", 0)) != SAVE_VERSION:
 		push_warning("Save file is missing or from an older version.")
 		return false
+	# JSON turns every number into a decimal (12 -> 12.0), so whole numbers are turned back.
 	for key in SAVED_KEYS:
 		if d.has(key):
-			set(key, d[key])
-	# JSON turns every number into a decimal (12 -> 12.0). Turn whole numbers back.
-	for key in ["season", "week", "budget", "wins", "losses", "speech_chance", "reputation", "next_id"]:
-		set(key, int(get(key)))
-	for p in roster + prospects:
-		_fix_player(p)
-	for g in schedule:
-		g.week = int(g.week)
-		g.opponent.strength = int(g.opponent.strength)
-		if g.has("round"):
-			g.round = int(g.round)
+			set(key, _whole_numbers(d[key]))
 	rng.seed = String(d.rng_seed).to_int()
 	rng.state = String(d.rng_state).to_int()
 	career_active = true
@@ -380,17 +380,17 @@ func load_game() -> bool:
 	return true
 
 
-const INT_KEYS := ["age", "grade", "height", "weight", "wingspan", "reach", "number", "overall",
-	"leadership", "mood", "energy", "injury_weeks", "trust"]
-
-func _fix_player(p: Dictionary) -> void:
-	for key in INT_KEYS:
-		if p.has(key):
-			p[key] = int(p[key])
-	for view in ["paper", "tryout", "stats"]:
-		if p.has(view):
-			for k in p[view]:
-				p[view][k] = int(p[view][k])
+## Goes through loaded data and turns 12.0 back into 12 (but leaves 12.5 alone).
+func _whole_numbers(value):
+	match typeof(value):
+		TYPE_FLOAT:
+			return int(value) if value == floorf(value) else value
+		TYPE_ARRAY:
+			return value.map(func(v): return _whole_numbers(v))
+		TYPE_DICTIONARY:
+			for k in value:
+				value[k] = _whole_numbers(value[k])
+	return value
 
 
 func _fix_numbers() -> void:

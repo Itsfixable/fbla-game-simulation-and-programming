@@ -46,7 +46,7 @@ func size(base: int) -> int:
 
 
 func build_theme() -> void:
-	theme = Theme.new()
+	theme.clear()                     # same Theme object, so everything using it updates
 	theme.default_font = body_font
 	theme.default_font_size = size(26)
 
@@ -158,8 +158,10 @@ func button(text: String, on_press: Callable, min_size := Vector2(0, 52)) -> But
 	return b
 
 
-func panel(parent: Node) -> VBoxContainer:
+func panel(parent: Node, expand := false) -> VBoxContainer:
 	var p := PanelContainer.new()
+	if expand:
+		p.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	parent.add_child(p)
 	var inner := VBoxContainer.new()
 	p.add_child(inner)

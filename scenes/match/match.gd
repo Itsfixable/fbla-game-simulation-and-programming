@@ -16,7 +16,7 @@ var _timeout_button: Button
 var _speed_button: Button
 var _skip_button: Button
 var _continue_button: Button
-var _overlay: PanelContainer
+var _overlay: CenterContainer
 var _timer: Timer
 
 
@@ -195,20 +195,17 @@ func _continue() -> void:
 # ---------------------------------------------------------------- timeouts
 func _open_overlay(title_text: String) -> VBoxContainer:
 	_close_overlay()
-	_overlay = PanelContainer.new()
+	# A full-screen CenterContainer keeps the popup centered whatever its size.
+	_overlay = CenterContainer.new()
+	_overlay.set_anchors_preset(Control.PRESET_FULL_RECT)
 	add_child(_overlay)
+	var panel := PanelContainer.new()
+	_overlay.add_child(panel)
 	var box := VBoxContainer.new()
 	box.custom_minimum_size = Vector2(560, 0)
-	_overlay.add_child(box)
+	panel.add_child(box)
 	box.add_child(Style.title(title_text, 18))
-	_center_overlay.call_deferred()
 	return box
-
-
-func _center_overlay() -> void:
-	if is_instance_valid(_overlay):
-		_overlay.reset_size()
-		_overlay.position = (size - _overlay.size) / 2
 
 
 func _close_overlay() -> void:

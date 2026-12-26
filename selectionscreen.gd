@@ -19,7 +19,7 @@ func _ready() -> void:
 	var column := Style.screen(self, 22)
 	Style.header(column, "TRYOUTS")
 
-	var help := Style.label("PAPER = old stats and hype (can be off by %d).  TRYOUT = what you saw (off by %d at most).  Right-click a card to flip it." % [Tuning.PAPER_BIAS, Tuning.TRYOUT_NOISE], 22, Style.MUTED)
+	var help := Style.wrap_label("PAPER = old stats and hype (can be off by %d).  TRYOUT = what you saw (off by %d at most).  Right-click a card to flip it." % [Tuning.PAPER_BIAS, Tuning.TRYOUT_NOISE], 22, Style.MUTED)
 	column.add_child(help)
 
 	_tabs = HBoxContainer.new()
@@ -40,7 +40,7 @@ func _ready() -> void:
 	scroll.add_child(_grid)
 
 	_details = Style.panel(body)
-	_details.custom_minimum_size = Vector2(330, 0)
+	_details.custom_minimum_size = Vector2(300, 0)
 
 	var bottom := HBoxContainer.new()
 	column.add_child(bottom)
@@ -49,7 +49,7 @@ func _ready() -> void:
 	info.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	bottom.add_child(info)
 	_status = Style.label("", 26)
-	_needs = Style.label("", 24, Style.MUTED)
+	_needs = Style.wrap_label("", 24, Style.MUTED)
 	info.add_child(_status)
 	info.add_child(_needs)
 	_confirm = Style.button("CONFIRM ROSTER >", _on_confirm, Vector2(280, 56))
@@ -98,10 +98,10 @@ func _build_cards() -> void:
 
 func _make_card(p: Dictionary) -> Button:
 	var card := Button.new()
-	card.custom_minimum_size = Vector2(240, 112)
+	card.custom_minimum_size = Vector2(236, 104)
 	card.alignment = HORIZONTAL_ALIGNMENT_LEFT
 	card.add_theme_font_override("font", Style.body_font)
-	card.add_theme_font_size_override("font_size", Style.size(22))
+	card.add_theme_font_size_override("font_size", Style.size(21))
 	card.text = _front_text(p)
 	card.set_meta("flipped", false)
 	if chosen.has(p.id):
@@ -129,14 +129,14 @@ func _flip(card: Button, p: Dictionary) -> void:
 
 
 func _front_text(p: Dictionary) -> String:
-	var mark := "  [SIGNED]" if chosen.has(p.id) else ""
-	return "%s  #%d%s\n%s · GRADE %d\nPAPER OVR %d   TRYOUT OVR %d" % [p.name, p.number, mark,
+	var mark := "  *SIGNED*" if chosen.has(p.id) else ""
+	return "%s  #%d%s\n%s · GRADE %d\nPAPER %d · TRYOUT %d" % [p.name, p.number, mark,
 		p.position.to_upper(), p.grade, Players.overall(p.paper), Players.overall(p.tryout)]
 
 
 func _back_text(p: Dictionary) -> String:
 	var t: Dictionary = p.tryout
-	return "TRYOUT: ATK %d  DEF %d  SRV %d\nPAS %d  SET %d  BLK %d\nLEADERSHIP: %s" % [t.attacking,
+	return "TRYOUT  ATK %d DEF %d SRV %d\nPAS %d SET %d BLK %d\nLEADER: %s" % [t.attacking,
 		t.defense, t.serving, t.passing, t.setting, t.blocking, _leader_word(p.leadership)]
 
 

@@ -29,8 +29,7 @@ func _show_choice() -> void:
 	_body.add_child(row)
 	for option in [["TEAM VOTE", "The players decide. Whoever wins has the team behind her: everyone +5 trust. But the most popular player isn't always the best leader.", _do_vote],
 			["MERIT", "You decide, based on leadership. You get exactly the leader you want, but no trust bonus.", _show_merit]]:
-		var box := Style.panel(row)
-		box.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+		var box := Style.panel(row, true)
 		box.add_child(Style.title(option[0], 18))
 		box.add_child(Style.wrap_label(option[1], 26))
 		var b := Style.button("CHOOSE " + option[0], option[2])
@@ -74,10 +73,14 @@ func _show_merit() -> void:
 	_body.add_child(Style.title("PICK YOUR CAPTAIN", 18))
 	var list := GameState.roster.duplicate()
 	list.sort_custom(func(a, b): return a.leadership > b.leadership)
+	var grid := GridContainer.new()
+	grid.columns = 2
+	_body.add_child(grid)
 	var first := true
 	for p in list:
-		var b := Style.button("%s  ·  LEADERSHIP %d  ·  OVR %d" % [p.name.to_upper(), p.leadership, p.overall], _confirm.bind(p.id, "merit"), Vector2(0, 44))
-		_body.add_child(b)
+		var b := Style.button("%s · LEAD %d · OVR %d" % [p.name.to_upper(), p.leadership, p.overall], _confirm.bind(p.id, "merit"), Vector2(540, 44))
+		b.add_theme_font_size_override("font_size", Style.size(11))
+		grid.add_child(b)
 		if first:
 			Style.focus(b)
 			first = false

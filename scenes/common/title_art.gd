@@ -4,7 +4,7 @@ extends Control
 ## Placeholder shapes until the team's pixel art is ready.
 
 func _draw() -> void:
-	var c := size / 2
+	var c := Vector2(size.x / 2, size.y - 72)     # everything is drawn above the floor line
 	# court floor
 	var floor_rect := Rect2(c.x - 300, c.y + 30, 600, 40)
 	draw_rect(floor_rect, Color8(150, 92, 48))

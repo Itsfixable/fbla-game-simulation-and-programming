@@ -41,7 +41,7 @@ static func build_opponent(opp: Dictionary, rng: RandomNumberGenerator) -> Dicti
 	for i in positions.size():
 		var p := Players.random_prospect("opp%d" % i, positions[i], rng.randi_range(10, 12),
 			opp.strength, rng)
-		p.mood = 2 + (1 if opp.get("rival", false) else 0)    # rivals show up fired up
+		p.mood = rng.randi_range(2, 3) + (1 if opp.get("rival", false) else 0)    # rivals show up fired up
 		p.erase("stats")                                      # only your players keep stats
 		lineup.append(p)
 	return {"name": opp.name, "short": opp.get("short", opp.name.left(3).to_upper()),

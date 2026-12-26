@@ -7,11 +7,12 @@ var _confirm_new := false
 
 func _ready() -> void:
 	Router.current = "title"
-	var column := Style.screen(self, 40)
+	var column := Style.screen(self, 20)
 	column.alignment = BoxContainer.ALIGNMENT_CENTER
+	column.add_theme_constant_override("separation", 6)
 
 	var art := TitleArt.new()
-	art.custom_minimum_size = Vector2(0, 150)
+	art.custom_minimum_size = Vector2(0, 160)
 	column.add_child(art)
 
 	var title := Style.title(Tuning.GAME_TITLE, 48)
@@ -24,12 +25,13 @@ func _ready() -> void:
 	var center := CenterContainer.new()
 	column.add_child(center)
 	var menu := VBoxContainer.new()
-	menu.custom_minimum_size = Vector2(420, 0)
+	menu.custom_minimum_size = Vector2(460, 0)
+	menu.add_theme_constant_override("separation", 6)
 	center.add_child(menu)
 
-	_new_button = Style.button("NEW CAREER", _on_new_game_pressed)
+	_new_button = Style.button("NEW CAREER", _on_new_game_pressed, Vector2(0, 44))
 	menu.add_child(_new_button)
-	var cont := Style.button("CONTINUE", _on_continue_game_pressed)
+	var cont := Style.button("CONTINUE", _on_continue_game_pressed, Vector2(0, 44))
 	if GameState.has_save():
 		var saved := _saved_summary()
 		if saved != "":
@@ -37,15 +39,15 @@ func _ready() -> void:
 	else:
 		cont.disabled = true
 	menu.add_child(cont)
-	menu.add_child(Style.button("HOW TO PLAY", func(): Router.go("handbook")))
-	var text_size := Style.button("", func(): pass)
+	menu.add_child(Style.button("HOW TO PLAY", func(): Router.go("handbook"), Vector2(0, 44)))
+	var text_size := Style.button("", func(): pass, Vector2(0, 44))
 	text_size.pressed.connect(func():
 		Style.set_large_text(not Style.large_text)
 		text_size.text = "TEXT SIZE: %s" % ("LARGE" if Style.large_text else "NORMAL"))
 	text_size.text = "TEXT SIZE: %s" % ("LARGE" if Style.large_text else "NORMAL")
 	menu.add_child(text_size)
-	menu.add_child(Style.button("CREDITS", func(): Router.go("credits")))
-	menu.add_child(Style.button("QUIT", _on_quit_pressed))
+	menu.add_child(Style.button("CREDITS", func(): Router.go("credits"), Vector2(0, 44)))
+	menu.add_child(Style.button("QUIT", _on_quit_pressed, Vector2(0, 44)))
 
 	var hint := Style.label("Arrow keys + Enter, or mouse  ·  ESC pauses in game", 22, Style.MUTED)
 	hint.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER

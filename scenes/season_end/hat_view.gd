@@ -14,9 +14,12 @@ func _draw() -> void:
 	var c := Vector2(size.x / 2, size.y / 2 + 10)
 	var col: Color = COLORS.get(college, Style.BLUE)
 	if chosen:
-		draw_circle(c, 70, Color(1, 0.83, 0.36, 0.25))
-	draw_circle(c, 44, col)                                         # crown
-	draw_rect(Rect2(c.x - 50, c.y, 100, 50), Style.NAVY)           # hide the bottom half
+		draw_arc(c + Vector2(0, -10), 64, 0, TAU, 40, Style.GOLD, 4)
+	var dome := PackedVector2Array()                                # crown: a half circle
+	for i in 17:
+		var angle := PI + PI * i / 16.0
+		dome.append(c + Vector2(cos(angle), sin(angle)) * 44)
+	draw_colored_polygon(dome, col)
 	draw_rect(Rect2(c.x - 10, c.y - 4, 74, 10), col.darkened(0.3)) # brim
 	draw_circle(c + Vector2(0, -44), 5, col.lightened(0.3))        # button on top
 	var initials := "".join(Array(college.split(" ")).map(func(w): return w.left(1)))

@@ -37,20 +37,20 @@ const STATE_ROUNDS := ["ROUND OF 16", "QUARTERFINAL", "SEMIFINAL", "STATE FINAL"
 
 # ---------------------------------------------------------------- mood (0-4) and energy (0-100)
 const MOOD_NAMES := ["ENRAGED", "DISTRACTED", "NEUTRAL", "LOCKED IN", "FLOWSTATE"]
-const MOOD_MULT := [0.85, 0.93, 1.0, 1.05, 1.12]      # multiplies a player's skills in matches
+const MOOD_MULT := [0.88, 0.94, 1.0, 1.04, 1.08]      # multiplies a player's skills in matches
 const HEALTH_NAMES := ["EXHAUSTED", "FATIGUED", "STABLE", "HEALTHY"]
 const HEALTH_CUTOFFS := [25, 50, 75]                  # energy below 25 = exhausted, etc.
 const ENERGY_SKILL_FLOOR := 0.85                      # at 0 energy a player plays at 85%
 
 # ---------------------------------------------------------------- training (per day)
 const TRAINING := {
-	"weights": {"label": "WEIGHTS", "short": "WGHT", "energy": -15, "gains": {"attacking": 0.5, "blocking": 0.5, "serving": 0.2}},
-	"cardio":  {"label": "CARDIO",  "short": "CRDO", "energy": -10, "gains": {"defense": 0.4, "passing": 0.2}, "max_energy": 2},
+	"weights": {"label": "WEIGHTS", "short": "WGHT", "energy": -15, "gains": {"attacking": 0.15, "blocking": 0.15, "serving": 0.06}},
+	"cardio":  {"label": "CARDIO",  "short": "CRDO", "energy": -10, "gains": {"defense": 0.12, "passing": 0.06}},
 	"drills":  {"label": "DRILLS",  "short": "DRLL", "energy": -10, "gains": "position"},
 	"rest":    {"label": "REST",    "short": "REST", "energy": 35, "gains": {}},
 }
 const TRAINING_ORDER := ["weights", "cardio", "drills", "rest"]
-const DRILL_GAIN := 0.6                # position-skill gain per drills day
+const DRILL_GAIN := 0.18               # position-skill gain per drills day
 const RISK_LINE := 30                  # energy below this on a training day = injury risk
 const TRAINING_INJURY_CHANCE := 0.06   # per player, per hard day spent below RISK_LINE
 const REST_MOOD_DAYS := 2              # this many rest days in a week = +1 mood
@@ -100,6 +100,6 @@ const WIN_REP := 2                     # reputation per match win
 const STATE_TITLE_REP := 20
 
 # ---------------------------------------------------------------- opponents
-const OPP_BASE := 58                   # typical opponent strength in season 1 (+2 each season)
-const OPP_STATE := [62, 66, 70, 74]    # state tournament opponents, round by round
+const OPP_BASE := 62                   # typical opponent strength in season 1 (+2 each season)
+const OPP_STATE := [64, 66, 68, 71]    # state tournament opponents, round by round
 const PROSPECT_BASE := 50              # tryout class quality in seasons 2-4 (+ reputation bonus)

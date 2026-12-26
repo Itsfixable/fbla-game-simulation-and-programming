@@ -32,8 +32,7 @@ func _ready() -> void:
 
 # ---------------------------------------------------------------- next up
 func _build_next_panel(parent: Node) -> void:
-	var box := Style.panel(parent)
-	box.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	var box := Style.panel(parent, true)
 	box.add_child(Style.title("THIS WEEK", 16))
 	var game := GameState.current_game()
 	if game.is_empty():

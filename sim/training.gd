@@ -30,6 +30,9 @@ static func apply_week(roster: Array, week: Array, rng: RandomNumberGenerator) -
 	elif rest_days == 0:
 		report.mood = -1
 	for p in roster:
+		# Rest can lift a player to LOCKED IN, but FLOWSTATE has to be earned (talks, captain).
+		if report.mood > 0 and p.mood >= 3:
+			continue
 		Players.change_mood(p, report.mood)
 
 	# Average gain per player, so the report reads "Attacking +1.2"

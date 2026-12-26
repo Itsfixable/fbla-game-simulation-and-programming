@@ -38,6 +38,7 @@ func close() -> void:
 
 func _build() -> void:
 	_overlay = Control.new()
+	_overlay.theme = Style.theme      # CanvasLayers don't pass the window's theme down
 	_overlay.set_anchors_preset(Control.PRESET_FULL_RECT)
 	add_child(_overlay)
 	var dim := ColorRect.new()
