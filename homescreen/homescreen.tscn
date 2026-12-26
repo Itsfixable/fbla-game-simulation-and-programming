@@ -2,43 +2,11 @@
 
 [ext_resource type="Script" uid="uid://dv3vucbd70u0s" path="res://homescreen/HomePage.gd" id="1_s727r"]
 
-[node name="HomePage" type="Node2D" unique_id=1972023191]
+[node name="HomePage" type="Control"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
 script = ExtResource("1_s727r")
-
-[node name="tempBg" type="ColorRect" parent="." unique_id=2065914223]
-offset_left = 2.0
-offset_top = 1.0
-offset_right = 1152.0
-offset_bottom = 648.0
-color = Color(0.585062, 0.585062, 0.5850621, 1)
-
-[node name="Roster" type="Button" parent="." unique_id=1500128350]
-offset_left = 173.0
-offset_top = 233.0
-offset_right = 381.0
-offset_bottom = 390.0
-theme_override_font_sizes/font_size = 50
-text = "Roster
-"
-
-[node name="TryoutResults" type="Button" parent="." unique_id=1813713192]
-offset_left = 669.0
-offset_top = 234.0
-offset_right = 963.0
-offset_bottom = 395.0
-theme_override_font_sizes/font_size = 33
-text = "Tryout Results
-"
-
-[node name="MoneyLabel" type="Label" parent="." unique_id=2117937292]
-offset_left = 975.0
-offset_top = 76.0
-offset_right = 1127.0
-offset_bottom = 146.0
-theme_override_colors/font_color = Color(0, 0, 0, 1)
-theme_override_font_sizes/font_size = 39
-text = "Budget: "
-
-[node name="RosterList" type="Label" parent="." unique_id=373337769]
-offset_right = 40.0
-offset_bottom = 23.0
