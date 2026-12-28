@@ -47,6 +47,7 @@ func go(scene: String) -> void:
 	_fade.mouse_filter = Control.MOUSE_FILTER_STOP
 	await create_tween().tween_property(_fade, "modulate:a", 1.0, 0.15).finished
 	get_tree().paused = false
+	Sfx.menu_music(scene != "match")              # the match has its own sounds (crowd, whistle)
 	get_tree().change_scene_to_file(SCENES[scene])
 	await get_tree().process_frame                # the swap happens at the end of the frame
 	await create_tween().tween_property(_fade, "modulate:a", 0.0, 0.15).finished

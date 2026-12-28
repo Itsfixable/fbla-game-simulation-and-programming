@@ -11,10 +11,20 @@ const ENDINGS := {
 func _ready() -> void:
 	Router.current = "ending"
 	var e: Array = ENDINGS.get(GameState.ending, ENDINGS.fired)
-	var column := Style.screen(self, 60)
+	var column := Style.screen(self, 60, 0.55 if GameState.ending == "champions" else 0.75)
+	if GameState.ending == "champions":
+		var confetti := Confetti.new()
+		confetti.set_anchors_preset(Control.PRESET_FULL_RECT)
+		add_child(confetti)
+		Sfx.play("victory")
+		Sfx.play("cheer", -4.0)
+	elif GameState.ending == "fired":
+		Sfx.play("defeat")
 	column.alignment = BoxContainer.ALIGNMENT_CENTER
 	var t := Style.title(e[0], 44, Style.GOLD if GameState.ending == "champions" else (Color.WHITE if GameState.ending == "so_close" else Style.BAD))
 	t.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	t.add_theme_constant_override("outline_size", 12)
+	t.add_theme_color_override("font_outline_color", Style.NAVY)
 	column.add_child(t)
 	var story := Style.wrap_label(e[1], 30)
 	story.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
@@ -26,6 +36,10 @@ func _ready() -> void:
 	var hint := Style.label("Three endings: State Champions, So Close, or Fired. Can you find them all?", 24, Style.MUTED)
 	hint.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	column.add_child(hint)
+	for label in column.get_children():                # dark outline so text reads over the art
+		if label is Label and label != t:
+			label.add_theme_constant_override("outline_size", 8)
+			label.add_theme_color_override("font_outline_color", Style.NAVY)
 	var row := HBoxContainer.new()
 	row.alignment = BoxContainer.ALIGNMENT_CENTER
 	column.add_child(row)

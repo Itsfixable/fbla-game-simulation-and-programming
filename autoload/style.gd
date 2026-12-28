@@ -16,6 +16,7 @@ const WARN := Color8(255, 170, 70)
 
 const SETTINGS_PATH := "user://settings.cfg"
 
+var backdrop: Texture2D
 var heading_font: FontFile
 var body_font: FontFile
 var large_text := false
@@ -23,6 +24,7 @@ var theme := Theme.new()
 
 
 func _ready() -> void:
+	backdrop = load("res://art/gym_backdrop.png")
 	heading_font = load("res://fonts/PressStart2P.woff2")
 	heading_font.antialiasing = TextServer.FONT_ANTIALIASING_NONE   # crisp pixel edges
 	body_font = load("res://fonts/VT323.woff2")
@@ -36,6 +38,7 @@ func _ready() -> void:
 func set_large_text(on: bool) -> void:
 	large_text = on
 	var cfg := ConfigFile.new()
+	cfg.load(SETTINGS_PATH)           # keep the sound settings saved in the same file
 	cfg.set_value("display", "large_text", on)
 	cfg.save(SETTINGS_PATH)
 	build_theme()
@@ -90,11 +93,19 @@ func box(bg: Color, border: Color, border_width := 2) -> StyleBoxFlat:
 
 
 # ---------------------------------------------------------------- building blocks for screens
-## Sets up a full-screen page: dark background, margins, and a vertical column to fill.
-func screen(root: Control, margin := 28) -> VBoxContainer:
+## Sets up a full-screen page: the gym backdrop (dimmed so text stays readable),
+## margins, and a vertical column to fill. dim = 0 shows the art at full strength.
+func screen(root: Control, margin := 28, dim := 0.88) -> VBoxContainer:
 	root.set_anchors_preset(Control.PRESET_FULL_RECT)
+	var art := TextureRect.new()
+	art.texture = backdrop
+	art.set_anchors_preset(Control.PRESET_FULL_RECT)
+	art.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
+	art.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_COVERED
+	art.texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST     # crisp pixels
+	root.add_child(art)
 	var bg := ColorRect.new()
-	bg.color = NAVY
+	bg.color = Color(NAVY, dim)
 	bg.set_anchors_preset(Control.PRESET_FULL_RECT)
 	root.add_child(bg)
 	var m := MarginContainer.new()

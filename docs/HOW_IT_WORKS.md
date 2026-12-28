@@ -47,7 +47,12 @@ scenes/season_end/        Season summary, college hat ceremony, graduation
 scenes/ending/            The three endings
 scenes/credits/           Credits (fill in your names!)
 scenes/handbook/          Coach's Handbook (rules inside the game; numbers come from tuning.gd)
-tools/                    Testing tools (not part of the game)
+autoload/sfx.gd           Sfx: sound effects + menu music; every button clicks automatically; sound/music on-off
+scenes/match/court_view.gd  Draws the match: crowd, court, pixel players, ball arcs, KILL!/ACE! popups, shake
+scenes/ending/confetti.gd Confetti for the champions ending
+art/gym_backdrop.png      The gym pixel art behind every screen (made by tools/art/make_backdrop.py)
+audio/*.wav               All sounds and music (made by tools/art/make_sounds.py)
+tools/                    Testing tools and the art/sound generators (not part of the game)
 fonts/                    Press Start 2P + VT323 (free fonts) with their license files
 ```
 
@@ -133,14 +138,17 @@ through the one `GameState.rng`.
 
 ## Still to do (team decisions)
 
-- **Art:** all visuals are placeholder shapes drawn in code. Replace with your pixel art and list
-  every asset in the credits.
+- **Art & sound:** made by code, so there's nothing to license: `tools/art/make_backdrop.py` draws
+  the gym, `tools/art/make_sounds.py` builds every sound from sine/square waves and noise, and the
+  players are 12x16 pixel patterns in `court_view.gd` (colors swapped per player). Know how these
+  work so you can explain your "graphic tools" to the judges, or replace them with your own art.
 - **Credits:** add your names, adviser and testers in `scenes/credits/credits.gd`.
 - **AI disclosure:** check your chapter's rules on AI tools, then describe honestly in the credits
   and in your presentation how you used them.
 - **Roster names:** `playerList` mixes girls' and boys' names. Decide whether this is a girls',
   boys', or co-ed team and update the list.
-- **Sound:** none yet. Must work on laptop speakers.
+- **Sound check:** play it on the laptop you'll present with; sounds are kept in the mid
+  frequencies so they carry on laptop speakers. SOUND and MUSIC can each be turned off.
 - **Old files:** `mainscreen/`, `selectionscreen/` (folder) and `home_page.tscn` are older copies the
   game no longer uses. Delete them once you've checked nothing in them is needed.
 - **Demo mode:** prepare saves for the 7-minute presentation (e.g. a state final).

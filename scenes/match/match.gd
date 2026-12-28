@@ -92,7 +92,8 @@ func _update_labels() -> void:
 	var serve1 := " *" if sim.serving == 1 else "  "
 	_score.text = "%s%s  %d  -  %d  %s%s" % [serve0, Tuning.TEAM_SHORT, sim.points[0], sim.points[1],
 		sim.teams[1].short, serve1]
-	_sets.text = "SETS %d-%d  ·  SET %d  ·  * = SERVING" % [sim.sets[0], sim.sets[1], sim.set_scores.size() + 1]
+	var set_text := "FINAL" if sim.finished else "SET %d" % (sim.set_scores.size() + 1)
+	_sets.text = "SETS %d-%d  ·  %s  ·  * = SERVING" % [sim.sets[0], sim.sets[1], set_text]
 	_timeout_button.text = "TIMEOUT (%d LEFT)" % sim.timeouts_left
 	_timeout_button.disabled = not sim.can_timeout()
 	var tactic: String = Tuning.TACTICS[sim.teams[0].tactic].label
@@ -120,6 +121,8 @@ func _show_coin_toss() -> void:
 
 func _toss(call_heads: bool) -> void:
 	var result := sim.coin_toss(call_heads)
+	Sfx.play("coin")
+	Sfx.play("whistle", -4.0)
 	_close_overlay()
 	_say("Coin toss: %s! %s" % ["HEADS" if result.heads else "TAILS",
 		"We serve first." if result.won else "%s serves first." % sim.teams[1].name], Style.GOLD)
@@ -144,12 +147,42 @@ func _on_tick() -> void:
 		_say(line, Style.GOLD)
 	_court.show_event(event)
 	_update_labels()
+	_pop_score()
+	if event.set_over and not event.match_over:
+		Sfx.play("whistle", -4.0)
+		Sfx.play("set_won" if event.scorer == 0 else "groan", -2.0)
+		_court.banner("SET %d TO %s" % [sim.set_scores.size(), sim.teams[event.scorer].short])
+	elif not event.match_over:
+		_check_big_point()
 	if event.match_over:
 		_finish()
 	elif event.set_over:
 		_timer.wait_time = RALLY_SECONDS * 2.5 / speed     # short break between sets
 	else:
 		_timer.wait_time = RALLY_SECONDS / speed
+
+
+## Bounces the scoreboard a little on every point.
+func _pop_score() -> void:
+	_score.pivot_offset = _score.size / 2
+	var tween := create_tween()
+	tween.tween_property(_score, "scale", Vector2(1.12, 1.12), 0.06)
+	tween.tween_property(_score, "scale", Vector2.ONE, 0.12)
+
+
+var _last_banner := ""
+
+## SET POINT / MATCH POINT banners when a team is one point from winning.
+func _check_big_point() -> void:
+	var text := ""
+	for team in 2:
+		var p: int = sim.points[team]
+		if p >= Tuning.SET_TO - 1 and p > sim.points[1 - team] or p >= Tuning.SET_CAP - 1:
+			var kind := "MATCH POINT" if sim.sets[team] == Tuning.SETS_TO_WIN - 1 else "SET POINT"
+			text = "%s %s" % [kind, sim.teams[team].short]
+	if text != "" and text != _last_banner:
+		_court.banner(text)
+	_last_banner = text
 
 
 func _cycle_speed() -> void:
@@ -180,6 +213,11 @@ func _finish() -> void:
 	for who in GameState.last_match.injured:
 		_say("INJURY: %s got hurt during the match." % who, Style.BAD)
 	_score.text = ("VICTORY!  " if won else "DEFEAT  ") + sets_text
+	_court.banner("VICTORY!" if won else "DEFEAT")
+	Sfx.play("whistle", -4.0)
+	Sfx.play("victory" if won else "defeat")
+	if won:
+		Sfx.play("cheer", -4.0)
 	_score.add_theme_color_override("font_color", Style.GOLD if won else Style.BAD)
 	_timeout_button.hide()
 	_speed_button.hide()
